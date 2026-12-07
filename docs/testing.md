@@ -60,6 +60,10 @@ assert id(nums) == original_id
 
 #202 的 `test_is_happy_property` 以 `st.integers(min_value=1, max_value=2**31 - 1)` 生成合法正整數，使用 `==` 比較 Floyd 解法與 source 中集合版 `is_happy_oracle` 的結果。集合版記錄已出現的狀態，在到達 1 或遇到重複值時停止；它會使用額外集合空間。生成範圍包含上界，但不保證每次都產生上界，也不代表窮舉所有輸入。兩版本的數位平方和運算相似，仍須搭配固定案例檢查。
 
+#219 逐對檢查索引和值，驗證限制搜尋距離的 `soultion_2`。固定案例則呼叫 `solution_1`。[測試程式](../tests/sliding_window/test_lc_219_contains_duplicate_2.py)
+
+#594 枚舉短陣列的子序列，驗證字典計數的結果。#643 用 `@st.composite` 先生成陣列再選合法的 `k`，以逐窗重新求平均的參考解法檢查滾動總和，並透過 `pytest.approx(..., abs=1e-5)` 比較浮點數。[#594 測試](../tests/sliding_window/test_lc_594_longest_harmonious_subsequence.py) · [#643 測試](../tests/sliding_window/test_lc_643_maximum_average_subarray_1.py)
+
 生成器將第 i 個節點接到索引小於 i 的父節點，既保持連通，也避免產生環。這樣生成的資料才符合樹的前提。#590 節點值使用索引；#559 另外生成整數值，因此兩者的資料範圍不完全相同。
 
 `@given` 提供輸入，`@st.composite` 允許依先前產生的大小建立資料。發現失敗時，Hypothesis 會嘗試縮小案例，幫助定位錯誤；不保證找到數學上最小的反例。
@@ -89,6 +93,7 @@ stateDiagram-v2
 
 ```bash
 poetry run pytest -q
+poetry run pytest tests/sliding_window -q
 poetry run pytest tests/math/test_lc_202_happy_number.py -q
 poetry run pytest tests/array/test_lc_283_move_zeroes.py -q
 poetry run pytest tests/queue/test_lc_232_implement_queue_using_stacks.py -q

@@ -13,8 +13,11 @@
 | queue | 實作 Queue | 1 |
 | tree | 二元樹、BST、N 元樹 | 14 |
 | math | 整數運算與數位轉換 | 1 |
+| sliding_window | 視窗與相鄰值練習（#219、#594、#643） | 3 |
 
 整數本身是主要輸入、以數位運算求解的題目歸入 `math`，例如 #202；使用快慢指標不影響 Group。
+
+`sliding_window` 保留這三題現有的 source 與 test 路徑。#594 目前使用字典統計頻率，教學筆記收錄在[查表、計數與出現位置](patterns/hashing.md#594--longest-harmonious-subsequence)。
 
 ## 這次調整
 
