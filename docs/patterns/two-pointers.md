@@ -102,3 +102,32 @@ right  讀到的值  處理後 nums          處理後 left
 - **成本：** O(n) 時間，每個位置掃描一次；O(1) 額外空間，交換只需要固定大小的暫存資料。
 - **現有測試：** 8 組參數化案例涵蓋題目範例、單一零、無零、全零、前端連續零、尾端連續零、空陣列，以及含負數的混合資料。每組都檢查回傳值為 `None`、完整結果與順序，以及呼叫前後 list 的 `id` 相同。這些檢查不量測額外空間，O(1) 仍需由實作分析。
 - **測試方法：** `poetry run pytest tests/array/test_lc_283_move_zeroes.py -q`。
+
+## 344 · Reverse String
+
+[解法](../../src/two_pointers/lc_344_reverse_string.py) · [測試](../../tests/two_pointers/test_lc_344_reverse_string.py) · Group：`two_pointers`
+
+給定非空字元清單 `s`，每個元素都是單一字元。題目要求直接反轉原清單，且只使用 O(1) 額外空間。
+
+反轉後，索引 `i` 的字元要移到 `n - 1 - i`，其中 `n = len(s)`。這兩個位置的字元剛好互換，因此可以從最外側的一對開始。
+
+1. 令 `left = 0`、`right = n - 1`。
+2. 當 `left < right`，交換兩端字元，再將左指標加一、右指標減一。此時區間外的字元都已在最終位置。
+3. 奇數長度時，兩指標在中央相遇，中間字元留在原位。偶數長度時，兩指標交錯，所有字元都已交換完畢。
+
+```text
+left  right  清單狀態
+  0     4    [h, e, l, l, o]  初始
+  1     3    [o, e, l, l, h]  交換索引 0、4
+  2     2    [o, l, l, e, h]  交換索引 1、3，停止
+```
+
+**複雜度**　共交換 ⌊n/2⌋ 次，時間 O(n)。兩個索引與交換時的暫存資料只需 O(1) 額外空間。
+
+**現有測試**　7 組 pytest 參數化案例包含兩個題目範例（含大小寫）、單字元、雙字元、奇數長度、全部字元相同及回文。單字元會跳過迴圈，雙字元只交換一次。
+
+`reverseString` 標註回傳 `None`，實作卻在原地交換後回傳 `s`。測試只檢查 `actual == expected`，無法確認原清單是否已修改。[測試教學](../testing.md)列出延伸建議。
+
+```bash
+poetry run pytest tests/two_pointers/test_lc_344_reverse_string.py -q
+```

@@ -11,7 +11,7 @@
             "module": "pytest",
             "args": [
                 "-s",
-                "tests/linkedlist/test_lc_061_rotate_list.py::test_normal_case"
+                "tests/two_pointers/test_344_reverse_string.py::test_normal_case"
             ],
             "console": "integratedTerminal",
             "justMyCode": true

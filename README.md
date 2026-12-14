@@ -1,6 +1,6 @@
 # LeetCode Practice
 
-用 Python 練習解題，並用 pytest 與 Hypothesis 驗證結果。目前收錄 50 題，其中 48 題 Easy、2 題 Medium，每題都有對應測試。
+用 Python 練習解題，並用 pytest 與 Hypothesis 驗證結果。目前收錄 51 題，其中 49 題 Easy、2 題 Medium，每題都有對應測試。
 
 ## 開始練習
 
@@ -28,6 +28,7 @@ src/                 解法，依題目主體分類
   string/
   math/
   sliding_window/
+  two_pointers/
   linkedlist/
   stack/
   queue/
@@ -48,7 +49,7 @@ docs/
 - [學習索引與 Pattern 介紹](docs/readme.md)：從現有題目理解常見方法。
 - [題目總表](docs/problem-index.md)：按題號找解法與測試。
 - [測試方法](docs/testing.md)：了解原地修改、節點身分、Hypothesis 與操作序列。
-- [雙指標 Pattern](docs/patterns/two-pointers.md)：比較 #27 的有效前綴與 #283 的保序交換。
+- [雙指標 Pattern](docs/patterns/two-pointers.md)：比較 #27 的有效前綴、#283 的保序交換與 [#344 的兩端交換](docs/patterns/two-pointers.md#344--reverse-string)。
 - [快慢指標與循環偵測](docs/patterns/cycle-detection.md)：#202 的數位平方和、循環判定與集合版交叉驗證。
 - [滑動視窗 Pattern](docs/patterns/sliding-window.md)涵蓋 #219 的索引距離與 #643 的區間總和。
 - [BST Pattern](docs/patterns/bst.md)：#530 與 #783 的相鄰差比較，對照陣列與 `previous` 解法。

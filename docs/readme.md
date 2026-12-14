@@ -1,6 +1,6 @@
 # LeetCode 學習筆記
 
-從目前的解法出發，理解為什麼可行，再用測試檢查推理。筆記涵蓋 48 題 Easy 與 2 題 Medium，統一依 Pattern 編排；#19 和 #61 收錄於鏈結串列筆記並標示難度。
+從目前的解法出發，理解為什麼可行，再用測試檢查推理。筆記涵蓋 49 題 Easy 與 2 題 Medium，統一依 Pattern 編排；#19 和 #61 收錄於鏈結串列筆記並標示難度。
 
 ## Pattern 是什麼？
 
@@ -29,7 +29,7 @@ poetry run pytest tests/array/test_lc_026_remove_duplicates_from_sorted_array.py
 | Pattern | 收錄題目 | 要掌握的觀察 |
 | --- | --- | --- |
 | [線性掃描與字串處理](patterns/linear-scan.md) | 1, 13, 14, 28, 58 | 每輪處理什麼，以及重複搜尋的成本 |
-| [雙指標與原地寫入](patterns/two-pointers.md) | 26, 27, 88, 125, 234, 283 | 讀取位置、寫入位置與有效區間 |
+| [雙指標與原地寫入](patterns/two-pointers.md) | 26, 27, 88, 125, 234, 283, 344 | 讀寫位置、有效區間與兩端交換 |
 | [快慢指標與循環偵測](patterns/cycle-detection.md) | 202 | 將數值轉換視為狀態序列，以集合版交叉驗證快慢指標 |
 | [滑動視窗](patterns/sliding-window.md) | 219, 643 | 維護最近出現的值或固定長度的區間總和 |
 | [二分搜尋](patterns/binary-search.md) | 35 | 每次能排除哪一半 |
